@@ -1,0 +1,47 @@
+name: Deploy Backup Explorer to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Reassemble and extract PWA source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p extracted site
+          cat .source/archive.b64.part-* | base64 --decode > /tmp/iphone-backup-explorer.tar.xz
+          tar -tJf /tmp/iphone-backup-explorer.tar.xz >/dev/null
+          tar -xJf /tmp/iphone-backup-explorer.tar.xz -C extracted
+          cp -R extracted/iphone-backup-explorer/. site/
+          touch site/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -6,17 +6,18 @@ The application runs entirely in the browser. The backup folder and password are
 
 ## Application source
 
-The complete static PWA project is included in [iphone-backup-explorer.tar.xz](./iphone-backup-explorer.tar.xz). It contains the HTML, CSS, JavaScript, service worker, web app manifest, icons, and third-party notices.
+The complete PWA source archive is stored as base64 fragments under `.source/` because GitHub's file API does not accept binary files directly. The GitHub Pages workflow joins the fragments, reconstructs the compressed archive, extracts it, and publishes the app.
 
-To unpack locally, run:
+To unpack manually:
 
 ```bash
+cat .source/archive.b64.part-* | base64 --decode > iphone-backup-explorer.tar.xz
 tar -xJf iphone-backup-explorer.tar.xz
 ```
 
 ## Deploy with GitHub Pages
 
-A GitHub Actions workflow in `.github/workflows/pages.yml` extracts the PWA archive and publishes it to GitHub Pages.
+A GitHub Actions workflow in `.github/workflows/pages.yml` reconstructs and publishes the PWA on pushes to `main`.
 
 1. Open **Settings → Pages**.
 2. Set **Build and deployment → Source** to **GitHub Actions**.

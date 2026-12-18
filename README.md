@@ -6,7 +6,13 @@ The application runs entirely in the browser. The backup folder and password are
 
 ## Application source
 
-The complete static PWA project is included in [iphone-backup-explorer.zip](./iphone-backup-explorer.zip). It contains the HTML, CSS, JavaScript, service worker, web app manifest, icons, and third-party notices.
+The complete static PWA project is included in [iphone-backup-explorer.tar.xz](./iphone-backup-explorer.tar.xz). It contains the HTML, CSS, JavaScript, service worker, web app manifest, icons, and third-party notices.
+
+To unpack locally, run:
+
+```bash
+tar -xJf iphone-backup-explorer.tar.xz
+```
 
 ## Deploy with GitHub Pages
 
